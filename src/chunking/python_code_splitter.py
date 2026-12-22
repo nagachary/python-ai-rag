@@ -20,14 +20,11 @@ class PythonCodeSplitter:
         """
         Read a Python file and split its source code.
         """
-        
         path = Path(file_path)
         if not path.exists():
             raise FileNotFoundError(f"File not found: {file_path}")
-
         if path.suffix != ".py":
             raise ValueError("Only Python (.py) files are supported.")
-
         source_code = path.read_text(encoding="utf-8")
         return self.split_text(source_code)
         

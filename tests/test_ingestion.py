@@ -6,7 +6,6 @@ from src.vector_store import PgVectorStore
 FILE_PATH = "docs/spring_boot_guide.txt"
 
 def main():
-
     print("\n========== FILE HASH ==========")
     with open(FILE_PATH, "rb") as file:
         file_content = file.read()

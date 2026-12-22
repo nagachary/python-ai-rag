@@ -7,7 +7,6 @@ class MarkdownSplitter:
 
     def __init__(self):
         self.headers_to_split_on = [("#", "Header 1"), ("##", "Header 2"), ("###", "Header 3")]
-
         self.splitter = MarkdownHeaderTextSplitter(headers_to_split_on=self.headers_to_split_on, strip_headers=False)
 
     def split_text(self, markdown_text: str) -> List[Document]:

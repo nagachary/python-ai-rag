@@ -16,12 +16,9 @@ class DocumentProcessor:
         self.python_splitter = PythonCodeSplitter(chunk_size=1000,chunk_overlap=100)
 
     def process(self, file_path: str):
-        # Step 1: Load document
         loaded_file = self.loader.load(file_path)
-        # Step 2: Parse document
         documents = self.parser.parse(loaded_file)
         chunks = []
-        # Step 3: Select splitter based on file type
         for document in documents:
             if loaded_file.file_type == ".md":
                 split_documents = self.markdown_splitter.split_text(document.page_content)
@@ -30,7 +27,6 @@ class DocumentProcessor:
                         **document.metadata,
                         **split_document.metadata
                     }
-
             elif loaded_file.file_type == ".py":
                 split_texts = self.python_splitter.split_text(document.page_content)
                 split_documents = [
@@ -40,7 +36,6 @@ class DocumentProcessor:
                     )
                     for text in split_texts
                 ]
-
             else:
                 split_texts = self.recursive_splitter.split_text(document.page_content)
                 split_documents = [
@@ -51,9 +46,6 @@ class DocumentProcessor:
                     for text in split_texts
                 ]
             chunks.extend(split_documents)
-
-        # Step 4: Add chunk index
         for index, chunk in enumerate(chunks):
             chunk.metadata["chunk_index"] = index
-
         return chunks
