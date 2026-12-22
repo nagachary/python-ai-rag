@@ -21,10 +21,10 @@ dependencies = [
 ]
 requires-python = ">=3.10"
 authors = [
-  {name = "Naga Brahma Chary", email = "nagachary018@gmail.com"},
+  {name = "Naga Brahma Chary"},
 ]
 maintainers = [
-  {name = "Naga Brahma Chary", email = "nagachary018@gmail.com"},
+  {name = "Naga Brahma Chary"},
 ]
 description = "My Python AI Project"
 readme = "README.md"
