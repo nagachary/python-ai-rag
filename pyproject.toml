@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "python-ai-rag"
+version = "1.0.0"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "psycopg[binary]",
+    "pgvector",
+    "python-dotenv",
+    "google-adk",
+    "google-genai",
+    "langchain-core",
+    "langchain-text-splitters",
+    "nltk",
+    "tiktoken",
+    "pypdf"
+]
+requires-python = ">=3.10"
+authors = [
+  {name = "Naga Brahma Chary", email = "nagachary018@gmail.com"},
+]
+maintainers = [
+  {name = "Naga Brahma Chary", email = "nagachary018@gmail.com"},
+]
+description = "My Python AI Project"
+readme = "README.md"
+license = "MIT"
+[tool.hatch.build.targets.wheel]
+packages = ["src"]

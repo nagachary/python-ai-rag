@@ -1,0 +1,14 @@
+
+Spring Boot is a Java framework used to build production-ready applications.
+
+Spring Boot provides auto-configuration, which reduces the amount of manual configuration required by developers.
+
+Spring Boot supports embedded servers such as Tomcat, Jetty and Undertow.
+
+Spring Boot applications commonly use REST APIs to communicate with other applications.
+
+Spring Boot supports dependency injection through the Spring IoC container.
+
+Dependency injection allows objects to receive their dependencies instead of creating them manually.
+
+Spring Boot supports microservices architecture and integrates with tools such as Apache Kafka.
